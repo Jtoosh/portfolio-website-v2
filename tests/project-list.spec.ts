@@ -21,7 +21,7 @@ test("all selected repositories are available by default with five general Skill
   await expect(page.getByRole("status")).toHaveText("6 projects");
   const list = page.getByRole("region", { name: "Project list", exact: true });
   await expect(list.getByRole("heading", { level: 3 })).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "Network Chess",
@@ -32,7 +32,7 @@ test("all selected repositories are available by default with five general Skill
   for (const link of await list.getByRole("link").all()) {
     await expect(link).toHaveAttribute(
       "href",
-      /^https:\/\/github\.com\/Jtoosh\//,
+      /^https:\/\/github\.com\/[^/]+\/[^/]+$/,
     );
   }
 });
@@ -118,13 +118,14 @@ test("pointer scrolling reveals additional coursework and changing filters retur
     .poll(() => list.evaluate((element) => element.scrollTop))
     .toBe(0);
   await page.getByRole("button", { name: "Native apps", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveText("0 projects");
-  await expect(list.getByRole("article")).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(list.getByRole("heading", { level: 3 })).toHaveText(["OpenFit"]);
   await page.getByRole("button", { name: "Databases", exact: true }).click();
   await expect(list.getByRole("heading", { level: 3 })).toHaveText([
+    "OpenFit",
     "Note of the Day",
   ]);
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(page.getByRole("status")).toHaveText("2 projects");
   expect(
     await list.evaluate(
       (element) => element.scrollHeight <= element.clientHeight,

@@ -21,7 +21,7 @@ test("the initial HTML introduces James and offers the approved reading content 
       .getByRole("region", { name: "Project list", exact: true })
       .getByRole("heading", { level: 3 }),
   ).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "Network Chess",
@@ -47,7 +47,7 @@ test("featured projects preserve approved summaries, attribution, and repository
   const articles = page.getByRole("article");
   await expect(articles).toHaveCount(6);
   await expect(articles.nth(0)).toContainText(
-    "A workout planner built around my own gym routine, with workout generation, exercise logging, a rest timer, and saved workout history. I've used feedback from real workouts to refine the app and its scope.",
+    "I maintain OpenFit, a free, open-source mobile app for planning workouts with React Native and Expo. It's in early development and already supports saving workout templates on your phone and browsing a searchable exercise catalog.",
   );
   await expect(articles.nth(1)).toContainText(
     "An experiment in bringing small learning snippets into everyday life, including a native macOS widget scaffold. Built with extensive Codex assistance; my work involved prompting, reviewing, and testing the result.",
@@ -55,10 +55,9 @@ test("featured projects preserve approved summaries, attribution, and repository
   await expect(articles.nth(2)).toContainText(
     "A course-built social application with an AWS backend. My work included backend endpoints, asynchronous feed updates, infrastructure configuration, and debugging request handling.",
   );
-  await expect(articles.nth(0).getByRole("link")).toHaveAttribute(
-    "href",
-    "https://github.com/Jtoosh/exercise-app",
-  );
+  await expect(
+    articles.nth(0).getByRole("link", { name: "View OpenFit repository" }),
+  ).toHaveAttribute("href", "https://github.com/open-source-fitness/open-fit");
   await expect(articles.nth(1).getByRole("link")).toHaveAttribute(
     "href",
     "https://github.com/Jtoosh/note-of-the-day",

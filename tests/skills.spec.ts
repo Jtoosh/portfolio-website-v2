@@ -21,7 +21,7 @@ test("selecting a Skill tag filters matching Featured and Additional projects on
   await expect(databases).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText(["OpenFit", "Tweeter", "Network Chess", "Study Platform"]);
   const chess = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "Network Chess" }) });
@@ -58,7 +58,7 @@ test("projects match every selected Skill tag without duplicates and selections 
   await backend.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Study Platform"]);
+  ).toHaveText(["Study Platform"]);
   const study = page.getByRole("article").filter({
     has: page.getByRole("heading", { name: "Study Platform", exact: true }),
   });
@@ -76,24 +76,24 @@ test("projects match every selected Skill tag without duplicates and selections 
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Study Platform"]);
-  await expect(page.getByRole("status")).toHaveText("2 projects");
+  ).toHaveText(["Study Platform"]);
+  await expect(page.getByRole("status")).toHaveText("1 project");
   await web.click();
   await expect(web).toHaveAttribute("aria-pressed", "false");
   await expect(databases).toHaveAttribute("aria-pressed", "true");
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText(["Tweeter", "Network Chess", "Study Platform"]);
   await databases.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText(["Tweeter", "Network Chess", "Study Platform"]);
   await backend.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
   ).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "Network Chess",
@@ -177,7 +177,7 @@ test("skills with no shared projects show zero results and recover when a requir
   await clear.click();
   await expect(noMatches).toHaveCount(0);
   await expect(list.getByRole("heading", { level: 3 })).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "Network Chess",
@@ -243,13 +243,13 @@ test("keyboard visitors can toggle Skill tags and clear selections without reloa
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Exercise App", "Study Platform"]);
+  ).toHaveText(["Study Platform"]);
   await clear.focus();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
   ).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "Network Chess",

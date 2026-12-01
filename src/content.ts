@@ -39,7 +39,7 @@ export const portfolio = {
   introduction:
     "I'm James, a software engineer and computer science student. I'm curious, and I learn by building things that interest me or that I feel have potential for good. I care about steadily improving my craft and making useful things.",
   currentWork:
-    "I'm currently working converting an exercise app personal project into an open source project with contributors",
+    "I'm turning a personal exercise app into OpenFit, an open-source project that others can contribute to.",
   contacts: {
     email: "mailto:james.teuscher@outlook.com",
     resume:
@@ -54,11 +54,11 @@ export const portfolio = {
 export const projects: Project[] = [
   {
     id: "exercise-app",
-    name: "Exercise App",
+    name: "OpenFit",
     summary:
-      "A workout planner built around my own gym routine, with workout generation, exercise logging, a rest timer, and saved workout history. I've used feedback from real workouts to refine the app and its scope.",
-    repository: "https://github.com/Jtoosh/exercise-app",
-    tags: ["Web development", "Backend", "Databases"],
+      "I maintain OpenFit, a free, open-source mobile app for planning workouts with React Native and Expo. It's in early development and already supports saving workout templates on your phone and browsing a searchable exercise catalog.",
+    repository: "https://github.com/open-source-fitness/open-fit",
+    tags: ["Databases", "Native apps"],
     languages: ["TypeScript"],
     visible: true,
     featured: true,

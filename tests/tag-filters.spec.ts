@@ -32,7 +32,7 @@ test("paired dropdowns support arrow navigation, Escape, Tab dismissal, and one 
   ).toBeFocused();
   await page.keyboard.press("Home");
   await page.keyboard.press("Space");
-  await expect(page.getByRole("status")).toHaveText("2 projects");
+  await expect(page.getByRole("status")).toHaveText("1 project");
   await page.keyboard.press("Escape");
   await expect(skills).toBeFocused();
   await expect(skills).toHaveAttribute("aria-expanded", "false");
@@ -82,7 +82,7 @@ test("closed panels leave removable selections and Reset available, preserving k
   });
   await removePython.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toHaveText("2 projects");
+  await expect(page.getByRole("status")).toHaveText("1 project");
   await expect(languageTrigger).toBeFocused();
   await expect(
     page.getByRole("button", {

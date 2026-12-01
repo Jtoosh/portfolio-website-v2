@@ -46,7 +46,7 @@ test("language filters and curated card badges are present in production HTML wi
       .toBe(true);
     await accessibility.detach();
     const assignments = [
-      { name: "Exercise App", languages: ["TypeScript"] },
+      { name: "OpenFit", languages: ["TypeScript"] },
       { name: "Note of the Day", languages: ["Python", "Swift", "TypeScript"] },
       { name: "Tweeter", languages: ["TypeScript"] },
       { name: "Network Chess", languages: ["Java"] },
@@ -86,7 +86,7 @@ test("each language filters the curated projects and clearing restores their ord
   const matches = [
     {
       language: "TypeScript",
-      projects: ["Exercise App", "Note of the Day", "Tweeter", "JWT Pizza"],
+      projects: ["OpenFit", "Note of the Day", "Tweeter", "JWT Pizza"],
     },
     { language: "JavaScript", projects: ["Study Platform"] },
     { language: "Python", projects: ["Note of the Day"] },
@@ -110,7 +110,7 @@ test("each language filters the curated projects and clearing restores their ord
     await clear.click();
     await expect(button).toHaveAttribute("aria-pressed", "false");
     await expect(headings).toHaveText([
-      "Exercise App",
+      "OpenFit",
       "Note of the Day",
       "Tweeter",
       "Network Chess",
@@ -157,7 +157,7 @@ test("every selected language is required and removing a requirement recovers fr
   await expect(headings).toHaveText(["Note of the Day"]);
   await python.click();
   await expect(headings).toHaveText([
-    "Exercise App",
+    "OpenFit",
     "Note of the Day",
     "Tweeter",
     "JWT Pizza",
@@ -180,13 +180,12 @@ test("skills and languages intersect and each clear control preserves the other 
   await languages
     .getByRole("button", { name: "TypeScript", exact: true })
     .click();
-  await expect(headings).toHaveText(["Exercise App", "Tweeter"]);
+  await expect(headings).toHaveText(["Tweeter"]);
   await languages.getByRole("button", { name: "Clear languages" }).click();
   await expect(
     page.getByRole("button", { name: "Remove skill: Backend", exact: true }),
   ).toBeVisible();
   await expect(headings).toHaveText([
-    "Exercise App",
     "Tweeter",
     "Network Chess",
     "Study Platform",
