@@ -69,10 +69,21 @@ export function App() {
         </header>
         <main id="main">
           <section className="introduction" aria-labelledby="intro-heading">
-            <p className="eyebrow">Building useful things. Always learning.</p>
-            <h1 id="intro-heading">{portfolio.name}</h1>
-            <p className="role">{portfolio.role}</p>
-            <p className="intro-copy">{portfolio.introduction}</p>
+            <div>
+              <p className="eyebrow">
+                Building useful things. Always learning.
+              </p>
+              <h1 id="intro-heading">{portfolio.name}</h1>
+              <p className="role">{portfolio.role}</p>
+              <p className="intro-copy">{portfolio.introduction}</p>
+            </div>
+            <img
+              className="headshot"
+              src="/headshot.jpg"
+              alt={`Portrait of ${portfolio.name}`}
+              width={395}
+              height={512}
+            />
           </section>
           <ProjectFilters
             skills={{

@@ -10,6 +10,11 @@ test("the initial HTML introduces James and offers the approved reading content 
   await expect(
     page.getByRole("heading", { name: "James Teuscher", exact: true }),
   ).toBeVisible();
+  const headshot = page.getByRole("img", {
+    name: "Portrait of James Teuscher",
+  });
+  await expect(headshot).toBeVisible();
+  await expect(headshot).toHaveJSProperty("naturalWidth", 395);
   await expect(
     page.getByText(
       "I'm James, a software engineer and computer science student.",
