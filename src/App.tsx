@@ -59,31 +59,26 @@ export function App() {
       <div className="page-shell">
         <header className="site-header">
           <a
-            className="wordmark"
+            className="profile-link"
             href="#main"
             aria-label="James Teuscher, introduction"
           >
-            JT<span aria-hidden="true">.</span>
+            <img
+              className="headshot"
+              src="/headshot.jpg"
+              alt={`Portrait of ${portfolio.name}`}
+              width={56}
+              height={56}
+            />
           </a>
           <ContactLinks />
         </header>
         <main id="main">
           <section className="introduction" aria-labelledby="intro-heading">
-            <div>
-              <p className="eyebrow">
-                Building useful things. Always learning.
-              </p>
-              <h1 id="intro-heading">{portfolio.name}</h1>
-              <p className="role">{portfolio.role}</p>
-              <p className="intro-copy">{portfolio.introduction}</p>
-            </div>
-            <img
-              className="headshot"
-              src="/headshot.jpg"
-              alt={`Portrait of ${portfolio.name}`}
-              width={395}
-              height={512}
-            />
+            <p className="eyebrow">Building useful things. Always learning.</p>
+            <h1 id="intro-heading">{portfolio.name}</h1>
+            <p className="role">{portfolio.role}</p>
+            <p className="intro-copy">{portfolio.introduction}</p>
           </section>
           <ProjectFilters
             skills={{
@@ -143,7 +138,9 @@ export function App() {
               Let's talk <span aria-hidden="true">↗</span>
             </a>
           </p>
-          <span>{portfolio.name}</span>
+          <span className="wordmark">
+            JT<span>.</span>
+          </span>
         </footer>
       </div>
     </>

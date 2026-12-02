@@ -10,7 +10,14 @@ test("the initial HTML introduces James and offers the approved reading content 
   await expect(
     page.getByRole("heading", { name: "James Teuscher", exact: true }),
   ).toBeVisible();
-  const headshot = page.getByRole("img", {
+  const profileLink = page.getByRole("banner").getByRole("link", {
+    name: "James Teuscher, introduction",
+  });
+  await expect(profileLink).toHaveAttribute("href", "#main");
+  await expect(
+    page.getByRole("contentinfo").getByText("JT.", { exact: true }),
+  ).toBeVisible();
+  const headshot = profileLink.getByRole("img", {
     name: "Portrait of James Teuscher",
   });
   await expect(headshot).toBeVisible();
