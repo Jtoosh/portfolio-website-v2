@@ -58,7 +58,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             )}
           </div>
           <a className="repository-link" href={project.repository}>
-            View {project.name} repository <span aria-hidden="true">↗</span>
+            View {project.name} repository
           </a>
         </article>
       ))}

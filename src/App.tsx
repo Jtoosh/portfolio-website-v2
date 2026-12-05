@@ -75,7 +75,6 @@ export function App() {
         </header>
         <main id="main">
           <section className="introduction" aria-labelledby="intro-heading">
-            <p className="eyebrow">Building useful things. Always learning.</p>
             <h1 id="intro-heading">{portfolio.name}</h1>
             <p className="role">{portfolio.role}</p>
             <p className="intro-copy">{portfolio.introduction}</p>
@@ -134,9 +133,7 @@ export function App() {
         <footer className="site-footer">
           <p>
             Have something in mind?{" "}
-            <a href={portfolio.contacts.email}>
-              Let's talk <span aria-hidden="true">↗</span>
-            </a>
+            <a href={portfolio.contacts.email}>Let's talk</a>
           </p>
           <span className="wordmark">
             JT<span>.</span>
