@@ -1,4 +1,5 @@
 import { expect, test } from "./website-test";
+import { expectedProjectOrder } from "./project-expectations";
 
 test("the initial HTML introduces James and offers the approved reading content without JavaScript", async ({
   browser,
@@ -32,17 +33,7 @@ test("the initial HTML introduces James and offers the approved reading content 
     page
       .getByRole("region", { name: "Project list", exact: true })
       .getByRole("heading", { level: 3 }),
-  ).toHaveText([
-    "OpenFit",
-    "Note of the Day",
-    "Tweeter",
-    "Network Chess",
-    "Study Platform",
-    "JWT Pizza",
-    "Conference RAG",
-    "Baseball MCP",
-    "Agent Skills",
-  ]);
+  ).toHaveText(expectedProjectOrder);
   await expect(page.getByText("Education", { exact: true })).toHaveCount(5);
   const pizza = page.getByRole("link", { name: "View JWT Pizza repository" });
   await pizza.focus();

@@ -1,5 +1,6 @@
 import { expect, test } from "./website-test";
 import { openFilter } from "./filter-controls";
+import { expectedProjectOrder } from "./project-expectations";
 
 test("language filters and curated card badges are present in production HTML without JavaScript", async ({
   browser,
@@ -126,17 +127,7 @@ test("each language filters the curated projects and clearing restores their ord
     ).toBeVisible();
     await clear.click();
     await expect(button).toHaveAttribute("aria-pressed", "false");
-    await expect(headings).toHaveText([
-      "OpenFit",
-      "Note of the Day",
-      "Tweeter",
-      "Network Chess",
-      "Study Platform",
-      "JWT Pizza",
-      "Conference RAG",
-      "Baseball MCP",
-      "Agent Skills",
-    ]);
+    await expect(headings).toHaveText(expectedProjectOrder);
     await expect(clear).toBeDisabled();
   }
 });

@@ -1,5 +1,6 @@
 import { expect, test } from "./website-test";
 import { openFilter } from "./filter-controls";
+import { expectedProjectOrder } from "./project-expectations";
 
 test("all selected repositories are available by default with six general Skill tags", async ({
   page,
@@ -21,17 +22,9 @@ test("all selected repositories are available by default with six general Skill 
   ]);
   await expect(page.getByRole("status")).toHaveText("9 projects");
   const list = page.getByRole("region", { name: "Project list", exact: true });
-  await expect(list.getByRole("heading", { level: 3 })).toHaveText([
-    "OpenFit",
-    "Note of the Day",
-    "Tweeter",
-    "Network Chess",
-    "Study Platform",
-    "JWT Pizza",
-    "Conference RAG",
-    "Baseball MCP",
-    "Agent Skills",
-  ]);
+  await expect(list.getByRole("heading", { level: 3 })).toHaveText(
+    expectedProjectOrder,
+  );
   await expect(list.getByText("Education", { exact: true })).toHaveCount(5);
   for (const link of await list.getByRole("link").all()) {
     await expect(link).toHaveAttribute(

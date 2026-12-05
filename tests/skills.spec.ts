@@ -1,5 +1,6 @@
 import { expect, test } from "./website-test";
 import { openFilter } from "./filter-controls";
+import { expectedProjectOrder } from "./project-expectations";
 
 test("selecting a Skill tag filters matching Featured and Additional projects on the same page", async ({
   page,
@@ -111,17 +112,7 @@ test("projects match every selected Skill tag without duplicates and selections 
   await backend.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText([
-    "OpenFit",
-    "Note of the Day",
-    "Tweeter",
-    "Network Chess",
-    "Study Platform",
-    "JWT Pizza",
-    "Conference RAG",
-    "Baseball MCP",
-    "Agent Skills",
-  ]);
+  ).toHaveText(expectedProjectOrder);
   await expect(
     page.getByRole("heading", { name: "Projects", exact: true }),
   ).toBeVisible();
@@ -198,17 +189,9 @@ test("skills with no shared projects show zero results and recover when a requir
   await expect(noMatches).toBeVisible();
   await clear.click();
   await expect(noMatches).toHaveCount(0);
-  await expect(list.getByRole("heading", { level: 3 })).toHaveText([
-    "OpenFit",
-    "Note of the Day",
-    "Tweeter",
-    "Network Chess",
-    "Study Platform",
-    "JWT Pizza",
-    "Conference RAG",
-    "Baseball MCP",
-    "Agent Skills",
-  ]);
+  await expect(list.getByRole("heading", { level: 3 })).toHaveText(
+    expectedProjectOrder,
+  );
   await expect(page.getByRole("status")).toHaveText("9 projects");
   await expect(cloud).toHaveAttribute("aria-pressed", "false");
   await expect(web).toHaveAttribute("aria-pressed", "false");
@@ -273,17 +256,7 @@ test("keyboard visitors can toggle Skill tags and clear selections without reloa
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText([
-    "OpenFit",
-    "Note of the Day",
-    "Tweeter",
-    "Network Chess",
-    "Study Platform",
-    "JWT Pizza",
-    "Conference RAG",
-    "Baseball MCP",
-    "Agent Skills",
-  ]);
+  ).toHaveText(expectedProjectOrder);
   await expect(web).toHaveAttribute("aria-pressed", "false");
   await expect(backend).toHaveAttribute("aria-pressed", "false");
   await expect(clear).toBeDisabled();
