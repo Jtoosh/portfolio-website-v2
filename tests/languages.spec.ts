@@ -24,6 +24,7 @@ test("language filters and curated card badges are present in production HTML wi
       "Python",
       "Swift",
       "Java",
+      "Go",
       "Clear languages",
     ]);
     // Read the browser's accessibility tree; DOM-based ARIA snapshots do
@@ -52,6 +53,12 @@ test("language filters and curated card badges are present in production HTML wi
       { name: "Network Chess", languages: ["Java"] },
       { name: "Study Platform", languages: ["JavaScript"] },
       { name: "JWT Pizza", languages: ["TypeScript"] },
+      {
+        name: "Conference RAG",
+        languages: ["JavaScript", "Python", "TypeScript"],
+      },
+      { name: "Baseball MCP", languages: ["Go", "JavaScript"] },
+      { name: "Agent Skills", languages: [] },
     ];
     for (const project of assignments) {
       const card = page.getByRole("article").filter({
@@ -86,12 +93,22 @@ test("each language filters the curated projects and clearing restores their ord
   const matches = [
     {
       language: "TypeScript",
-      projects: ["OpenFit", "Note of the Day", "Tweeter", "JWT Pizza"],
+      projects: [
+        "OpenFit",
+        "Note of the Day",
+        "Tweeter",
+        "JWT Pizza",
+        "Conference RAG",
+      ],
     },
-    { language: "JavaScript", projects: ["Study Platform"] },
-    { language: "Python", projects: ["Note of the Day"] },
+    {
+      language: "JavaScript",
+      projects: ["Study Platform", "Conference RAG", "Baseball MCP"],
+    },
+    { language: "Python", projects: ["Note of the Day", "Conference RAG"] },
     { language: "Swift", projects: ["Note of the Day"] },
     { language: "Java", projects: ["Network Chess"] },
+    { language: "Go", projects: ["Baseball MCP"] },
   ];
   for (const match of matches) {
     const button = languages.getByRole("button", {
@@ -116,6 +133,9 @@ test("each language filters the curated projects and clearing restores their ord
       "Network Chess",
       "Study Platform",
       "JWT Pizza",
+      "Conference RAG",
+      "Baseball MCP",
+      "Agent Skills",
     ]);
     await expect(clear).toBeDisabled();
   }
@@ -139,8 +159,8 @@ test("every selected language is required and removing a requirement recovers fr
   const headings = page.getByRole("article").getByRole("heading", { level: 3 });
   await typescript.click();
   await python.click();
-  await expect(headings).toHaveText(["Note of the Day"]);
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(headings).toHaveText(["Note of the Day", "Conference RAG"]);
+  await expect(page.getByRole("status")).toHaveText("2 projects");
   await java.click();
   await expect(headings).toHaveCount(0);
   await expect(page.getByRole("status")).toHaveText("0 projects");
@@ -154,16 +174,17 @@ test("every selected language is required and removing a requirement recovers fr
   await expect(java).toHaveAttribute("aria-pressed", "false");
   await expect(python).toHaveAttribute("aria-pressed", "true");
   await expect(typescript).toHaveAttribute("aria-pressed", "true");
-  await expect(headings).toHaveText(["Note of the Day"]);
+  await expect(headings).toHaveText(["Note of the Day", "Conference RAG"]);
   await python.click();
   await expect(headings).toHaveText([
     "OpenFit",
     "Note of the Day",
     "Tweeter",
     "JWT Pizza",
+    "Conference RAG",
   ]);
   await typescript.click();
-  await expect(headings).toHaveCount(6);
+  await expect(headings).toHaveCount(9);
   await expect(
     page.getByRole("heading", { name: "Projects", exact: true }),
   ).toBeVisible();
@@ -180,7 +201,7 @@ test("skills and languages intersect and each clear control preserves the other 
   await languages
     .getByRole("button", { name: "TypeScript", exact: true })
     .click();
-  await expect(headings).toHaveText(["Tweeter"]);
+  await expect(headings).toHaveText(["Tweeter", "Conference RAG"]);
   await languages.getByRole("button", { name: "Clear languages" }).click();
   await expect(
     page.getByRole("button", { name: "Remove skill: Backend", exact: true }),
@@ -189,9 +210,11 @@ test("skills and languages intersect and each clear control preserves the other 
     "Tweeter",
     "Network Chess",
     "Study Platform",
+    "Conference RAG",
+    "Baseball MCP",
   ]);
   await languages.getByRole("button", { name: "Python", exact: true }).click();
-  await expect(headings).toHaveCount(0);
+  await expect(headings).toHaveText(["Conference RAG"]);
   await openFilter(page, "Skills");
   const clearSkills = skills.getByRole("button", { name: "Clear skills" });
   await clearSkills.click();
@@ -199,11 +222,11 @@ test("skills and languages intersect and each clear control preserves the other 
     page.getByRole("button", { name: "Remove language: Python", exact: true }),
   ).toBeVisible();
   await expect(clearSkills).toBeDisabled();
-  await expect(headings).toHaveText(["Note of the Day"]);
+  await expect(headings).toHaveText(["Note of the Day", "Conference RAG"]);
   await openFilter(page, "Languages");
   await languages.getByRole("button", { name: "Clear languages" }).click();
-  await expect(headings).toHaveCount(6);
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(headings).toHaveCount(9);
+  await expect(page.getByRole("status")).toHaveText("9 projects");
 });
 
 test("language controls support keyboard use on narrow screens without navigation or hydration errors", async ({
@@ -249,17 +272,21 @@ test("language controls support keyboard use on narrow screens without navigatio
   ).toHaveText(["Note of the Day"]);
   await page.keyboard.press("Enter");
   await expect(swift).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("article")).toHaveCount(6);
+  await expect(page.getByRole("article")).toHaveCount(9);
   await page.keyboard.press("Space");
   await page.keyboard.press("Tab");
   await expect(
     languages.getByRole("button", { name: "Java", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(
+    languages.getByRole("button", { name: "Go", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(clear).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(clear).toBeDisabled();
-  await expect(page.getByRole("article")).toHaveCount(6);
+  await expect(page.getByRole("article")).toHaveCount(9);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

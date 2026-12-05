@@ -5,6 +5,7 @@ export const skillTags = [
   "Databases",
   "Cloud & DevOps",
   "Native apps",
+  "AI tooling",
 ] as const;
 
 export type SkillTag = (typeof skillTags)[number];
@@ -16,6 +17,7 @@ export const languageTags = [
   "Python",
   "Swift",
   "Java",
+  "Go",
 ] as const;
 
 export type LanguageTag = (typeof languageTags)[number];
@@ -129,5 +131,44 @@ export const projects: Project[] = [
     featured: false,
     education: true,
     order: 6,
+  },
+  {
+    id: "conference-rag",
+    name: "Conference RAG",
+    summary:
+      "A CS 452 project that uses semantic search and retrieval-augmented generation to answer questions about General Conference talks. I added speaker filters across keyword search, semantic search, and generated answers.",
+    repository: "https://github.com/Jtoosh/conference-rag",
+    tags: ["Web development", "Backend", "Databases", "AI tooling"],
+    languages: ["JavaScript", "Python", "TypeScript"],
+    visible: true,
+    featured: false,
+    education: true,
+    order: 7,
+  },
+  {
+    id: "baseball-mcp",
+    name: "Baseball MCP",
+    summary:
+      "A web app that answers plain-English questions about MLB batting statistics. A Go server runs read-only queries against a SQLite snapshot. I designed the features, directed coding agents, and tested the results.",
+    repository: "https://github.com/Jtoosh/baseball-mcp",
+    tags: ["Web development", "Backend", "Databases", "AI tooling"],
+    languages: ["Go", "JavaScript"],
+    visible: true,
+    featured: false,
+    education: false,
+    order: 8,
+  },
+  {
+    id: "agent-skills",
+    name: "Agent Skills",
+    summary:
+      "A collection of skills I write for coding agents, including grill-you, which keeps answers concise when I ask an agent a series of questions about its implementation.",
+    repository: "https://github.com/Jtoosh/agent-skills",
+    tags: ["AI tooling"],
+    languages: [],
+    visible: true,
+    featured: false,
+    education: false,
+    order: 9,
   },
 ];

@@ -1,7 +1,7 @@
 import { expect, test } from "./website-test";
 import { openFilter } from "./filter-controls";
 
-test("all selected repositories are available by default with five general Skill tags", async ({
+test("all selected repositories are available by default with six general Skill tags", async ({
   page,
 }) => {
   await page.goto("/");
@@ -16,9 +16,10 @@ test("all selected repositories are available by default with five general Skill
     "Databases",
     "Cloud & DevOps",
     "Native apps",
+    "AI tooling",
     "Clear skills",
   ]);
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(page.getByRole("status")).toHaveText("9 projects");
   const list = page.getByRole("region", { name: "Project list", exact: true });
   await expect(list.getByRole("heading", { level: 3 })).toHaveText([
     "OpenFit",
@@ -27,8 +28,11 @@ test("all selected repositories are available by default with five general Skill
     "Network Chess",
     "Study Platform",
     "JWT Pizza",
+    "Conference RAG",
+    "Baseball MCP",
+    "Agent Skills",
   ]);
-  await expect(list.getByText("Education", { exact: true })).toHaveCount(4);
+  await expect(list.getByText("Education", { exact: true })).toHaveCount(5);
   for (const link of await list.getByRole("link").all()) {
     await expect(link).toHaveAttribute(
       "href",
@@ -67,7 +71,7 @@ test("the scrollable component fits three complete cards and resizes with the re
   }
 });
 
-test("keyboard visitors can scroll to coursework and tab through every repository", async ({
+test("keyboard visitors can scroll to additional projects and tab through every repository", async ({
   page,
 }) => {
   await page.goto("/");
@@ -87,8 +91,10 @@ test("keyboard visitors can scroll to coursework and tab through every repositor
       ),
     )
     .toBeLessThanOrEqual(1);
-  const pizza = list.getByRole("link", { name: "View JWT Pizza repository" });
-  await expect(pizza).toBeInViewport();
+  const lastProject = list.getByRole("link", {
+    name: "View Agent Skills repository",
+  });
+  await expect(lastProject).toBeInViewport();
   await page.keyboard.press("Home");
   await expect
     .poll(() => list.evaluate((element) => element.scrollTop))
@@ -113,7 +119,7 @@ test("pointer scrolling reveals additional coursework and changing filters retur
     .toBeGreaterThan(0);
   await openFilter(page, "Skills");
   await page.getByRole("button", { name: "Databases", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveText("4 projects");
+  await expect(page.getByRole("status")).toHaveText("6 projects");
   await expect
     .poll(() => list.evaluate((element) => element.scrollTop))
     .toBe(0);
@@ -132,8 +138,8 @@ test("pointer scrolling reveals additional coursework and changing filters retur
     ),
   ).toBe(true);
   await page.getByRole("button", { name: "Clear skills", exact: true }).click();
-  await expect(list.getByRole("article")).toHaveCount(6);
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(list.getByRole("article")).toHaveCount(9);
+  await expect(page.getByRole("status")).toHaveText("9 projects");
   await expect
     .poll(() => list.evaluate((element) => element.scrollTop))
     .toBe(0);

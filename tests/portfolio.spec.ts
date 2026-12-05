@@ -39,8 +39,11 @@ test("the initial HTML introduces James and offers the approved reading content 
     "Network Chess",
     "Study Platform",
     "JWT Pizza",
+    "Conference RAG",
+    "Baseball MCP",
+    "Agent Skills",
   ]);
-  await expect(page.getByText("Education", { exact: true })).toHaveCount(4);
+  await expect(page.getByText("Education", { exact: true })).toHaveCount(5);
   const pizza = page.getByRole("link", { name: "View JWT Pizza repository" });
   await pizza.focus();
   await expect(pizza).toBeInViewport();
@@ -57,7 +60,7 @@ test("featured projects preserve approved summaries, attribution, and repository
   });
   await page.goto("/");
   const articles = page.getByRole("article");
-  await expect(articles).toHaveCount(6);
+  await expect(articles).toHaveCount(9);
   await expect(articles.nth(0)).toContainText(
     "I maintain OpenFit, a free, open-source mobile app for planning workouts with React Native and Expo. It's in early development and already supports saving workout templates on your phone and browsing a searchable exercise catalog.",
   );

@@ -24,7 +24,7 @@ test("paired dropdowns support arrow navigation, Escape, Tab dismissal, and one 
   ).toBeFocused();
   await page.keyboard.press("End");
   await expect(
-    options.getByRole("button", { name: "Native apps", exact: true }),
+    options.getByRole("button", { name: "AI tooling", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(
@@ -32,7 +32,7 @@ test("paired dropdowns support arrow navigation, Escape, Tab dismissal, and one 
   ).toBeFocused();
   await page.keyboard.press("Home");
   await page.keyboard.press("Space");
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(page.getByRole("status")).toHaveText("3 projects");
   await page.keyboard.press("Escape");
   await expect(skills).toBeFocused();
   await expect(skills).toHaveAttribute("aria-expanded", "false");
@@ -43,7 +43,7 @@ test("paired dropdowns support arrow navigation, Escape, Tab dismissal, and one 
   await expect(languages).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("ArrowUp");
   await expect(
-    page.getByRole("button", { name: "Java", exact: true }),
+    page.getByRole("button", { name: "Go", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
   // No language selected: its disabled clear control is skipped.
@@ -66,7 +66,7 @@ test("closed panels leave removable selections and Reset available, preserving k
   await languages
     .getByRole("button", { name: "TypeScript", exact: true })
     .click();
-  await languages.getByRole("button", { name: "Python", exact: true }).click();
+  await languages.getByRole("button", { name: "Swift", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("0 projects");
   await page
     .getByRole("heading", { name: "Matching projects", exact: true })
@@ -76,13 +76,13 @@ test("closed panels leave removable selections and Reset available, preserving k
     exact: true,
   });
   await expect(languageTrigger).toHaveAttribute("aria-expanded", "false");
-  const removePython = page.getByRole("button", {
-    name: "Remove language: Python",
+  const removeSwift = page.getByRole("button", {
+    name: "Remove language: Swift",
     exact: true,
   });
-  await removePython.focus();
+  await removeSwift.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(page.getByRole("status")).toHaveText("2 projects");
   await expect(languageTrigger).toBeFocused();
   await expect(
     page.getByRole("button", {
@@ -93,7 +93,7 @@ test("closed panels leave removable selections and Reset available, preserving k
   await page
     .getByRole("button", { name: "Clear all filters", exact: true })
     .click();
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(page.getByRole("status")).toHaveText("9 projects");
   await expect(
     page.getByRole("button", { name: "Filter by skills", exact: true }),
   ).toBeFocused();
@@ -221,7 +221,7 @@ test("clearing a group keeps focus on an enabled choice before disabling Clear",
   await expect(
     page.getByRole("button", { name: "Web development", exact: true }),
   ).toBeFocused();
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(page.getByRole("status")).toHaveText("9 projects");
   await page.keyboard.press("Shift+Tab");
   await expect(trigger).toBeFocused();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");

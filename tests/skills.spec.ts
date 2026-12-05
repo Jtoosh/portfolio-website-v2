@@ -21,7 +21,14 @@ test("selecting a Skill tag filters matching Featured and Additional projects on
   await expect(databases).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["OpenFit", "Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText([
+    "OpenFit",
+    "Tweeter",
+    "Network Chess",
+    "Study Platform",
+    "Conference RAG",
+    "Baseball MCP",
+  ]);
   const chess = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "Network Chess" }) });
@@ -58,7 +65,7 @@ test("projects match every selected Skill tag without duplicates and selections 
   await backend.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Study Platform"]);
+  ).toHaveText(["Study Platform", "Conference RAG", "Baseball MCP"]);
   const study = page.getByRole("article").filter({
     has: page.getByRole("heading", { name: "Study Platform", exact: true }),
   });
@@ -76,19 +83,31 @@ test("projects match every selected Skill tag without duplicates and selections 
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Study Platform"]);
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  ).toHaveText(["Study Platform", "Conference RAG", "Baseball MCP"]);
+  await expect(page.getByRole("status")).toHaveText("3 projects");
   await web.click();
   await expect(web).toHaveAttribute("aria-pressed", "false");
   await expect(databases).toHaveAttribute("aria-pressed", "true");
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText([
+    "Tweeter",
+    "Network Chess",
+    "Study Platform",
+    "Conference RAG",
+    "Baseball MCP",
+  ]);
   await databases.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Tweeter", "Network Chess", "Study Platform"]);
+  ).toHaveText([
+    "Tweeter",
+    "Network Chess",
+    "Study Platform",
+    "Conference RAG",
+    "Baseball MCP",
+  ]);
   await backend.click();
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
@@ -99,6 +118,9 @@ test("projects match every selected Skill tag without duplicates and selections 
     "Network Chess",
     "Study Platform",
     "JWT Pizza",
+    "Conference RAG",
+    "Baseball MCP",
+    "Agent Skills",
   ]);
   await expect(
     page.getByRole("heading", { name: "Projects", exact: true }),
@@ -183,8 +205,11 @@ test("skills with no shared projects show zero results and recover when a requir
     "Network Chess",
     "Study Platform",
     "JWT Pizza",
+    "Conference RAG",
+    "Baseball MCP",
+    "Agent Skills",
   ]);
-  await expect(page.getByRole("status")).toHaveText("6 projects");
+  await expect(page.getByRole("status")).toHaveText("9 projects");
   await expect(cloud).toHaveAttribute("aria-pressed", "false");
   await expect(web).toHaveAttribute("aria-pressed", "false");
   await expect(backend).toHaveAttribute("aria-pressed", "false");
@@ -243,7 +268,7 @@ test("keyboard visitors can toggle Skill tags and clear selections without reloa
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("article").getByRole("heading", { level: 3 }),
-  ).toHaveText(["Study Platform"]);
+  ).toHaveText(["Study Platform", "Conference RAG", "Baseball MCP"]);
   await clear.focus();
   await page.keyboard.press("Enter");
   await expect(
@@ -255,6 +280,9 @@ test("keyboard visitors can toggle Skill tags and clear selections without reloa
     "Network Chess",
     "Study Platform",
     "JWT Pizza",
+    "Conference RAG",
+    "Baseball MCP",
+    "Agent Skills",
   ]);
   await expect(web).toHaveAttribute("aria-pressed", "false");
   await expect(backend).toHaveAttribute("aria-pressed", "false");
